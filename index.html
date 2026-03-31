@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bricks - Premium Breakout Experience</title>
+    
+    <!-- SEO & Meta -->
+    <meta name="description" content="A premium Breakout-style game with custom assets, powerups, and a modern design.">
+    <meta name="author" content="Antigravity">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <h1>THE BRICKS</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="label">Točke</span>
+                    <span id="tocke" class="value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Čas</span>
+                    <span id="cas" class="value">00:00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Nivo</span>
+                    <span id="nivo" class="value">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Najboljše</span>
+                    <span id="naj-rezultat" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="canvas" width="1000" height="600"></canvas>
+            
+            <div id="overlay" class="overlay">
+                <!-- Start Menu -->
+                <div class="menu" id="start-menu">
+                    <h2>DOBRODOŠLI!</h2>
+                    <p>Uniči vse tarče in napreduj skozi nivoje. Uporabi puščice za premikanje.</p>
+                    <button id="start-btn">ZAČNI IGRO</button>
+                    <button id="instructions-btn" class="secondary-btn">NAVODILA</button>
+                </div>
+                
+                <!-- Instructions Menu -->
+                <div class="menu" id="instructions-menu" style="display: none;">
+                    <h2 class="premium-header">🕹️ NAVODILA</h2>
+                    <div class="premium-instructions">
+                        <div class="instr-row">
+                            <span class="instr-icon">⬅️ ➡️</span>
+                            <span class="instr-label">PREMIKANJE</span>
+                        </div>
+                        <div class="instr-row">
+                            <span class="instr-icon">🅿️</span>
+                            <span class="instr-label">PREMOR / PAVZA</span>
+                        </div>
+                        <div class="instr-row">
+                            <span class="instr-icon">🎯</span>
+                            <span class="instr-label">UNIČI VSE TARČE</span>
+                        </div>
+                        
+                        <div class="pixel-hr"></div>
+                        
+                        <div class="bonus-dashboard">
+                            <h3 class="bonus-header">✨ ZLATI KOVANCI ✨</h3>
+                            <div class="bonus-grid">
+                                <div class="bonus-item"><span>ŠIROK PLOŠČEK</span> 📏</div>
+                                <div class="bonus-item"><span>POČASNA ŽOGA</span> 🐌</div>
+                                <div class="bonus-item"><span>EXTRA TOČKE</span> 💎</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="back-btn" class="secondary-btn">NAZAJ NA ZAČETEK</button>
+                </div>
+                
+                <!-- Pause Menu -->
+                <div class="menu" id="pause-menu" style="display: none;">
+                    <h2>PREMOR</h2>
+                    <p>Igra je ustavljena.</p>
+                    <button id="resume-btn">NADALJUJ</button>
+                </div>
+                
+                <!-- Game Over Menu -->
+                <div class="menu" id="game-over-menu" style="display: none;">
+                    <h2>KONEC IGRE!</h2>
+                    <p id="final-score-msg">Dosežene točke: 0</p>
+                    <button id="restart-btn">POSKUSI ZNOVA</button>
+                    <button id="main-menu-btn" class="secondary-btn">GLAVNI MENI</button>
+                </div>
+                
+                <!-- Level Win Menu -->
+                <div class="menu" id="level-win-menu" style="display: none;">
+                    <h2>ODLIČNO!</h2>
+                    <p>Nivo je uspešno zaključen!</p>
+                    <button id="next-level-btn">NASLEDNJI NIVO</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="controls-info">
+                <span><kbd>←</kbd> <kbd>→</kbd> Premikanje</span>
+                <span><kbd>P</kbd> Premor</span>
+            </div>
+            <div class="bonuses" id="bonus-info"></div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="game.js"></script>
+</body>
+</html>
